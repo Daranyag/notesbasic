@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Quick-Note</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main class="container auth-container">
+    <header class="app-header">
+      <h1>Quick-Note</h1>
+      <p class="subtitle">Sign in to access your saved notes.</p>
+    </header>
+
+    <section class="card">
+      <h2>Login</h2>
+      {% if error %}
+      <p class="auth-error">{{ error }}</p>
+      {% endif %}
+      <form method="POST" action="{{ url_for('login') }}" class="auth-form">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required autocomplete="username" />
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required autocomplete="current-password" />
+
+        <button type="submit" class="full-width">Login</button>
+      </form>
+      <p class="auth-switch">
+        Don't have an account? <a href="{{ url_for('signup') }}">Sign up</a>
+      </p>
+    </section>
+  </main>
+</body>
+</html>

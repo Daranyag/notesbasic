@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick-Note</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main class="container">
+    <header class="app-header header-row">
+      <div>
+        <h1>Quick-Note</h1>
+        <p class="subtitle">Write a note and save it directly to MongoDB.</p>
+      </div>
+      <div class="user-bar">
+        <span class="user-name">Hi, {{ username }}</span>
+        <a href="{{ url_for('logout') }}" class="btn-secondary">Logout</a>
+      </div>
+    </header>
+
+    <section class="card new-note-section">
+      <h2>New Note</h2>
+      <form id="note-form">
+        <textarea
+          id="note-input"
+          rows="4"
+          placeholder="Type your note here ..."
+          required
+        ></textarea>
+        <div class="form-actions">
+          <span id="status-msg" class="status-msg" aria-live="polite"></span>
+          <button type="submit" id="save-btn">Save Note</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card saved-notes-section">
+      <div class="section-header">
+        <h2>Your Saved Notes</h2>
+        <span id="notes-count" class="badge">0 notes</span>
+      </div>
+      <div id="notes-list" class="notes-list">
+        <p class="empty-state">Loading notes...</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
